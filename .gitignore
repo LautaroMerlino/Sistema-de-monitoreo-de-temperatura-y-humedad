@@ -1,0 +1,131 @@
+# Prerequisites
+*.d
+
+# Object files
+*.o
+*.ko
+*.obj
+*.elf
+
+# Linker output
+*.ilk
+*.map
+*.exp
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
+
+# Shared objects (inc. Windows DLLs)
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Kernel Module Compile Results
+*.mod*
+*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+Mkfile.old
+dkms.conf
+
+# debug information files
+*.dwo
+
+.github/copilot-instructions.md
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# CMake
+build/
+cmake-build*/
+CMakeFiles/
+cmake_install.cmake
+CMakeCache.txt
+Testing/
+
+# Archivos de compilación / análisis
+*.gcda
+*.gcno
+
+# IDEs y Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+env/
+venv/
+ENV/
+.env
+*.egg-info/
+dist/
+*.egg
+
+# Dependencias
+node_modules/
+package-lock.json
+yarn.lock
+
+# Archivos temporales
+*.tmp
+*.temp
+*.bak
+*.log
+*.swp
+
+# Sistema operativo
+Thumbs.db
+
+# Firmware específico
+*.sym
+*.lst
+*.s
+*.asm
+*.mak
+*.debug
+.cppcheck
+.clangd
+
+# Herramientas de compilación y análisis
+compile_commands.json
+*.sconsign.dblite
+.scons/
+
+# Archivos de simulación
+*.vvp
+*.vcd
