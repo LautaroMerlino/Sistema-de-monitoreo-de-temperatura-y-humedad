@@ -31,8 +31,8 @@ class SensorMonitor:
         self.command_queue = Queue()
 
         self.window.title("Monitor de temperatura y humedad")
-        self.window.geometry("600x400")
-        self.window.minsize(500, 350)
+        self.window.geometry("600x480")
+        self.window.minsize(500, 450)
 
         self.port_var = tk.StringVar()
         self.status_var = tk.StringVar(value="Desconectado")
