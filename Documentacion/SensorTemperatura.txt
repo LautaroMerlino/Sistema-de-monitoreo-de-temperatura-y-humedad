@@ -1,0 +1,37 @@
+DOCUMENTACION: SensorTemperatura.cpp
+====================================
+
+Ubicacion del codigo fuente:
+Firmware/src/SensorTemperatura.cpp
+
+Responsabilidad
+---------------
+Implementa la inicializacion y lectura del sensor DHT11, el control de una
+salida PWM proporcional a la temperatura y el envio serie de las mediciones.
+El DHT11 esta conectado al GPIO15 y la salida PWM de temperatura al GPIO13.
+
+Configuracion
+-------------
+El objeto DHT se configura con el pin PIN_SENSOR_TEMP y el tipo DHT_TYPE,
+definidos en SensorTemperatura.h. sensorTemperaturaInit() inicia el DHT y
+configura el PWM con canal 0, frecuencia de 5000 Hz y resolucion de 8 bits.
+
+Funciones
+---------
+- sensorTemperaturaLeer(): lee la temperatura en grados Celsius. Si la
+  lectura no es valida retorna -1.0. Si es valida, limita el valor usado por
+  el PWM al intervalo 0-50 grados y lo escala al intervalo 0-255. Retorna la
+  temperatura leida, no el valor limitado usado para PWM.
+- sensorTemperaturaEnviar(float): transmite la temperatura con un decimal en
+  el formato T:<valor>, seguida de fin de linea.
+- sensorHumedadLeer(): tambien definido en este archivo; lee la humedad
+  relativa del mismo DHT11 y retorna -1.0 si el resultado no es valido.
+- sensorHumedadEnviar(float): transmite la humedad con un decimal en el
+  formato H:<valor>, seguida de fin de linea.
+
+Nota de alcance
+---------------
+La documentacion del modulo independiente SensorHumedad.cpp se omite. Sin
+embargo, las dos funciones de humedad listadas arriba pertenecen a
+SensorTemperatura.cpp y se describen para reflejar el contenido real de este
+archivo.

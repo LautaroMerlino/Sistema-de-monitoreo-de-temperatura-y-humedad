@@ -1,0 +1,37 @@
+DOCUMENTACION: main.cpp
+=======================
+
+Ubicacion del codigo fuente:
+Firmware/src/main.cpp
+
+Responsabilidad
+---------------
+Coordina el arranque y el ciclo principal del firmware en la placa ESP32-S3.
+Integra la comunicacion serie, los modulos de sensores y la pantalla LCD.
+
+Inicializacion
+--------------
+setup() ejecuta, en orden:
+- uartInit(): inicia la comunicacion serie y configura el LED integrado.
+- sensorTemperaturaInit(): inicia el DHT11 y la salida PWM de temperatura.
+- SensorHInit(): inicializa el modulo de humedad.
+- pantallaInit(): inicia la pantalla LCD mediante I2C.
+
+Ciclo principal
+---------------
+loop() llama uartRead() para procesar comandos serie. Luego comprueba si
+transcurrio TIEMPO_LECTURA desde la ultima medicion. Cuando corresponde,
+actualiza el instante de lectura, mide temperatura y humedad, actualiza el
+PWM de humedad si la lectura es valida y muestra ambas mediciones en la LCD.
+Al final ejecuta delay(1) para ceder brevemente el procesador.
+
+El intervalo TIEMPO_LECTURA se define en SensorTemperatura.h y actualmente
+es de 1000 ms. El PWM de temperatura se actualiza desde
+sensorTemperaturaLeer(), implementada en SensorTemperatura.cpp.
+
+Dependencias principales
+------------------------
+- uart.h: inicializacion y lectura del protocolo serie.
+- SensorTemperatura.h: lectura de temperatura y periodo de medicion.
+- SensorHumedad.h: inicializacion y lectura del modulo de humedad.
+- Pantalla.h: inicializacion y actualizacion de la pantalla.
