@@ -1,0 +1,34 @@
+DOCUMENTACION: uart.cpp
+=======================
+
+Ubicacion del codigo fuente:
+Firmware/src/uart.cpp
+
+Responsabilidad
+---------------
+Implementa el enlace serie entre el firmware y el equipo conectado. La
+velocidad esta configurada en 9600 baudios. uartRead() procesa como maximo
+un caracter disponible en cada llamada.
+
+Inicializacion
+--------------
+uartInit() inicia Serial a 9600 baudios y configura LED_BUILTIN como salida.
+
+Protocolo de comandos
+---------------------
+- E: enciende el LED integrado y responde OK.
+- A: apaga el LED integrado y responde OK.
+- T: lee la temperatura y responde T:<valor> con un decimal.
+- H: lee la humedad y responde H:<valor> con un decimal.
+- S: lee ambas magnitudes y responde T:<temperatura>;H:<humedad>, cada una
+  con un decimal.
+- Cualquier otro caracter: responde ERROR.
+
+Los caracteres CR y LF se ignoran. Para T, H y S se responde ERROR si una o
+mas lecturas requeridas no son validas. Los datos se envian por Serial y cada
+respuesta termina con una nueva linea.
+
+Dependencias
+------------
+El modulo utiliza las funciones de lectura y envio de los modulos de
+temperatura y humedad. uart.h declara uartInit() y uartRead().

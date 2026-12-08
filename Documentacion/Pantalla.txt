@@ -1,0 +1,32 @@
+DOCUMENTACION: Pantalla.cpp
+===========================
+
+Ubicacion del codigo fuente:
+Firmware/src/Pantalla.cpp
+
+Responsabilidad
+---------------
+Controla una pantalla LCD de 16 columnas por 2 filas a traves de la interfaz
+I2C, mediante la libreria LiquidCrystal_I2C.
+
+Configuracion de hardware
+-------------------------
+- Direccion I2C: 0x27.
+- SDA: GPIO10.
+- SCL: GPIO11.
+- Tamano: 16 columnas x 2 filas.
+
+La direccion y los pines se definen en Firmware/include/Pantalla.h.
+
+Funciones
+---------
+- pantallaInit(): inicia el bus I2C en los pines configurados, inicializa la
+  pantalla, activa la retroiluminacion, limpia el contenido y muestra
+  "Iniciando..." en la primera fila.
+- pantallaMostrar(float temperatura, float humedad): prepara y escribe las
+  dos filas. Si alguno de los argumentos es NaN o negativo, muestra
+  "Error de sensor". De lo contrario presenta temperatura y humedad con un
+  decimal, incluyendo las unidades correspondientes.
+
+Las cadenas se ajustan a las 16 posiciones de cada fila para evitar que
+queden caracteres antiguos visibles tras actualizar una medicion.

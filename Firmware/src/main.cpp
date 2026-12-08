@@ -6,8 +6,7 @@
 
 void setup() {
   uartInit();
-  sensorTemperaturaInit(); // DHT11 + salida PWM de temperatura
-  SensorHInit();           // salida PWM de humedad
+  sensorTemperaturaInit(); // DHT11
   pantallaInit();          // LCD 1602 por I2C
 }
 
@@ -19,13 +18,10 @@ void loop() {
   static unsigned long ultimaLectura = 0;
   if (millis() - ultimaLectura >= TIEMPO_LECTURA) {
     ultimaLectura = millis();
-    float temperatura = sensorTemperaturaLeer();  // actualiza el PWM de temperatura
+    float temperatura = sensorTemperaturaLeer();
     float humedad = SensorHRead();
-    if (humedad >= 0) {
-      PWMWrite(humedad);                          // actualiza el PWM de humedad
-    }
     pantallaMostrar(temperatura, humedad);
   }
-  //otras actividades no bloqueantes
+  
   delay(1);
 }
