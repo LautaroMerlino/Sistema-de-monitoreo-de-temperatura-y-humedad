@@ -27,8 +27,6 @@ Proyecto final de la parte teorica de la materia. Es una mejora del sistema de m
 
 **Otras salidas**
 
-- PWM de temperatura: GPIO13
-- PWM de humedad: GPIO38
 - LED integrado: GPIO48
 
 La dirección I2C de la pantalla es `0x27`.
