@@ -13,8 +13,7 @@ void setup() {
 void loop() {
   uartRead();
 
-  // Cada TIEMPO_LECTURA ms se mide con el DHT11, se actualizan las dos salidas PWM
-  // y se muestran las mediciones en la pantalla
+  // Cada TIEMPO_LECTURA ms se mide con el DHT11 y se muestran las mediciones en la pantalla LCD
   static unsigned long ultimaLectura = 0;
   if (millis() - ultimaLectura >= TIEMPO_LECTURA) {
     ultimaLectura = millis();

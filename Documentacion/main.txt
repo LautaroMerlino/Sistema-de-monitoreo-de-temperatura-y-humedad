@@ -13,8 +13,7 @@ Inicializacion
 --------------
 setup() ejecuta, en orden:
 - uartInit(): inicia la comunicacion serie y configura el LED integrado.
-- sensorTemperaturaInit(): inicia el DHT11 y la salida PWM de temperatura.
-- SensorHInit(): inicializa el modulo de humedad.
+- sensorTemperaturaInit(): inicia el DHT11.
 - pantallaInit(): inicia la pantalla LCD mediante I2C.
 
 Ciclo principal
