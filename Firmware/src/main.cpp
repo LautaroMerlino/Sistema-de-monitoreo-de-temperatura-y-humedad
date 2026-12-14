@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include "../include/uart.h"
-#include "../include/SensorHumedad.h"
 #include "../include/SensorTemperatura.h"
 #include "../include/Pantalla.h"
 
@@ -18,7 +17,7 @@ void loop() {
   if (millis() - ultimaLectura >= TIEMPO_LECTURA) {
     ultimaLectura = millis();
     float temperatura = sensorTemperaturaLeer();
-    float humedad = SensorHRead();
+    float humedad = sensorHumedadLeer();
     pantallaMostrar(temperatura, humedad);
   }
   
