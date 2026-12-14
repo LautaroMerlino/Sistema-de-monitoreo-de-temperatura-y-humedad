@@ -21,7 +21,7 @@ void pantallaMostrar(float temperatura, float humedad) {
         snprintf(linea1, sizeof(linea1), "Error de sensor  ");
         snprintf(linea2, sizeof(linea2), "                ");
     } else {
-        snprintf(linea1, sizeof(linea1), "Temp: %5.1f %cC   ", temperatura, (char)223);
+        snprintf(linea1, sizeof(linea1), "Temp: %5.1f %cC   ", temperatura, (char)223); //233 es el simbolo de grado
         snprintf(linea2, sizeof(linea2), "Hum:  %5.1f %%    ", humedad);
     }
 
