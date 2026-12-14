@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include "uart.h"
-#include "SensorHumedad.h"
 #include "SensorTemperatura.h"
 
 #define BAUD_RATE 9600
@@ -32,7 +31,7 @@ void uartRead(void) {
                 sensorTemperaturaEnviar(temp);
             }
         } else if (command == 'H') {
-            float hum = SensorHRead();
+            float hum = sensorHumedadLeer();
             if (hum < 0) {
                 Serial.println("ERROR");
             } else {
@@ -40,7 +39,7 @@ void uartRead(void) {
             }
         } else if (command == 'S') {
             float temp = sensorTemperaturaLeer();
-            float hum = SensorHRead();
+            float hum = sensorHumedadLeer();
             if (temp < 0 || hum < 0) {
                 Serial.println("ERROR");
             } else {
